@@ -56,12 +56,14 @@ defmodule Example.HomeLive do
   def render(assigns) do
     ~H"""
     {@count}
-    <button phx-click="inc">+</button>
-    <button phx-click="dec">-</button>
+    <.form phx-submit="inc">
+      <button style="text-transform: uppercase" phx-disable-with="Saving..." type="submit">Increase</button>
+    </.form>
     """
   end
 
   def handle_event("inc", _params, socket) do
+    :timer.sleep(3000)
     {:noreply, assign(socket, :count, socket.assigns.count + 1)}
   end
 
